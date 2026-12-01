@@ -1,6 +1,6 @@
 # A Gabarda E-commerce 
 
-Este proyecto basa en una tienda de ropa unisex , el cual contiene los stock de la tienda y un carrito con la opcion de compra (El cual no esta terminado, aun esta en desarrollo)
+Este proyecto es una tienda de ropa unisex con catálogo, filtrado por categorías, detalle de producto y carrito de compras.
 
 
 ## Tecnologias utilizadas 
@@ -23,12 +23,17 @@ Este proyecto basa en una tienda de ropa unisex , el cual contiene los stock de 
 - `/category/:categoryId` es para filtrar el listado por categorías (`damas`, `caballeros`).
 - `/item/:id` muestra el detalle del producto (imagen, nombre, precio, descripción y stock).
 - `*` muestra una página 404.
+- `/cart` muestra el carrito: lista de productos con cantidad, precio unitario y subtotal, botón para eliminar cada uno, total de la compra, "Vaciar carrito" y un placeholder de "Finalizar compra".
+- `CartWidget` muestra la cantidad total de productos en el carrito.
+- Si el producto ya está en el carrito, se suma la cantidad (sin duplicar y sin superar el stock).
 
 ## Estructura de componentes
 
 **Containers:** `ItemListContainer`, `ItemDetailContainer` (obtienen los datos).
 **Presentación:** `ItemList`, `Item`, `ItemDetail`, `ItemCount`, `NavBar`, `CartWidget`.
 **Layout:** `Layout` (NavBar + `Outlet`).
+**Contexto:** `CartContext` / `CartProvider` con `addItem(item, quantity)`, `removeItem(itemId)`, `clear()`, `isInCart(id)`, `totalPrice()` y `totalProducts()`.
+**Página:** `Cart`.
 
 ## Rutas
 

@@ -1,33 +1,33 @@
-import {createContext , useState} from "react";
+import { createContext, useState } from "react";
 
-const CartContext = createContext();  
+const CartContext = createContext();
 
-const CartProvider = ( {children} ) => {
-    const [cart , setCart] = useState([]);
-
-
-    const addItem = (newProduct) => {
-        if(isInCart(newProduct.id)){
-            const cartUpdated = cart.map((product) => {
-                if(product.id === newProduct.id){
-                   return {...product, quantity: product.quantity + newProduct.quantity};
-                }
-                return product;
-        });
-            setCart(cartUpdated);
-        } else {
-            setCart([...cart, newProduct]);
-        }
-    };
+const CartProvider = ({ children }) => {
+    const [cart, setCart] = useState([]);
 
     const isInCart = (productId) => {
         return cart.some((product) => product.id === productId);
     }
 
+    const addItem = (item, quantity) => {
+        if (isInCart(item.id)) {
+            const cartUpdated = cart.map((product) => {
+                if (product.id === item.id) {
+                    return {
+                        ...product,
+                        quantity: Math.min(product.quantity + quantity, product.stock)
+                    };
+                }
+                return product;
+            });
+            setCart(cartUpdated);
+        } else {
+            setCart([...cart, { ...item, quantity }]);
+        }
+    };
 
     const removeItem = (productId) => {
-        const productFiltered = cart.filter((product) => product.id !== productId);
-        setCart(productFiltered);
+        setCart(cart.filter((product) => product.id !== productId));
     }
 
     const clear = () => {
@@ -42,13 +42,11 @@ const CartProvider = ( {children} ) => {
         return cart.reduce((acc, product) => acc + product.quantity, 0);
     }
 
-    console.log('Carrito de compras:', cart);
-
     return (
-        <CartContext.Provider value={{ cart , addItem , removeItem, clear , isInCart , totalPrice , totalProducts }}> 
+        <CartContext.Provider value={{ cart, addItem, removeItem, clear, isInCart, totalPrice, totalProducts }}>
             {children}
         </CartContext.Provider>
     )
 }
-
-export {CartContext, CartProvider};
+// eslint-disable-next-line react-refresh/only-export-components
+export { CartContext, CartProvider };
