@@ -1,6 +1,7 @@
 import {useState} from 'react'
 import Button from 'react-bootstrap/Button'
 import ButtonGroup from 'react-bootstrap/ButtonGroup'
+import {Link} from 'react-router-dom'
 
 function ItemCount ({initialCount = 1, stock, addToCart}) {
     const [count, setCount] = useState(initialCount);
@@ -16,7 +17,7 @@ function ItemCount ({initialCount = 1, stock, addToCart}) {
       <Button onClick={() => addToCart(count)} variant="primary" className="ms-3" disabled={stock === 0}>Agregar al carrito</Button>
       </div>
     <div>
-      <Button variant="primary" className="ms-3" href="/">Volver al inicio</Button>
+      <Button as={Link} to="/" variant="primary" className="ms-3">Volver al inicio</Button>
     </div>
     </ButtonGroup>
   )

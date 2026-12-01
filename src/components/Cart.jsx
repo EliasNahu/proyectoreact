@@ -1,11 +1,8 @@
 import { useContext } from 'react'
-import { cartContext } from '../context/CartContext'
-import {useState} from 'react'
-import { useEffect } from 'react'
-import { useParams } from 'react-router-dom'
+import { CartContext } from '../context/CartContext'
 
 const Cart = () => {
-  const { cart } = useContext(cartContext);
+  const { cart } = useContext(CartContext);
 
   return (
     <div>

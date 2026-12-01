@@ -12,7 +12,6 @@ function ItemListContainer({ greeting = "Bienvenido a A Gabarda" }) {
   const {categoryId} = useParams()
 
   useEffect(() => {
-    setLoading(true)
     getProducts()
       .then(res => setItems(categoryId ? res.filter(product => product.category === categoryId) : res))
       .finally(() => setLoading(false))
