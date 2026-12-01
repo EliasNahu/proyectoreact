@@ -12,7 +12,7 @@ const CartProvider = ( {children} ) => {
     console.log('Carrito de compras:', cart);
 
     return (
-        <CartContext.Provider value={{setCart, addProductInCart}}> 
+        <CartContext.Provider value={{ cart, setCart, addProductInCart}}> 
             {children}
         </CartContext.Provider>
     )
