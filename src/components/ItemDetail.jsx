@@ -1,10 +1,18 @@
-import Container from 'react-bootstrap/Container'
-import Row from 'react-bootstrap/Row'
-import Col from 'react-bootstrap/Col'
-import Badge from 'react-bootstrap/Badge'
 import ItemCount from './ItemCount.jsx'
+import { Container , Row , Col , Badge } from 'react-bootstrap'
+import { useContext } from 'react'
+import { CartContext } from '../context/CartContext.jsx'
+
 
 function ItemDetail({ producto }) {
+  const { addProductInCart } = useContext(CartContext);
+
+  const addToCart = (count) => {
+    const newProduct = { ...producto, quantity: count }
+
+    addProductInCart(newProduct)
+  }
+
   return (
     <Container className="my-4">
       <Row className="g-4 align-items-start">
@@ -23,7 +31,7 @@ function ItemDetail({ producto }) {
           <p className="fs-3 fw-bold">${producto.price.toFixed(2)}</p>
           <p>{producto.description}</p>
           <p className="text-muted">Stock disponible: {producto.stock}</p>
-          <ItemCount stock={producto.stock} initialCount={1} />
+          <ItemCount stock={producto.stock} addToCart={addToCart} />
         </Col>
       </Row>
     </Container>

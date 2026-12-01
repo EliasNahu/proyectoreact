@@ -1,12 +1,13 @@
-import '../css/CartWidget.css'
+import {FaShoppingCart} from 'react-icons/fa'
+import {Link} from 'react-router-dom'
 
-function CartWidget() {
+const CartWidget = () => {
+
     return (
-            <span>🛒 <b>
-                        0
-                    </b>
-            </span>
+        <Link to="/cart" className="cart-widget">
+            <FaShoppingCart />
+            <p className="notification cart-widget" >{1}</p>
+        </Link>
     )
 }
-
 export default CartWidget

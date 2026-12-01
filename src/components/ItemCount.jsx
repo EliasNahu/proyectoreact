@@ -2,8 +2,8 @@ import {useState} from 'react'
 import Button from 'react-bootstrap/Button'
 import ButtonGroup from 'react-bootstrap/ButtonGroup'
 
-function ItemCount ({initialCount = 1, stock}) {
-    const [count, setCount] = useState(initialCount)
+function ItemCount ({initialCount = 1, stock, addToCart}) {
+    const [count, setCount] = useState(initialCount);
 
     return (
     <ButtonGroup>
@@ -13,7 +13,7 @@ function ItemCount ({initialCount = 1, stock}) {
       <Button variant="outline-success" className="px-3" onClick={() => setCount(count + 1)} disabled={count >= stock}>+</Button>
       </div>
       <div className="px-3 fw-bold">
-      <Button variant="primary" className="ms-3" disabled={stock === 0}>Agregar al carrito</Button>
+      <Button onClick={() => addToCart(count)} variant="primary" className="ms-3" disabled={stock === 0}>Agregar al carrito</Button>
       </div>
     <div>
       <Button variant="primary" className="ms-3" href="/">Volver al inicio</Button>
