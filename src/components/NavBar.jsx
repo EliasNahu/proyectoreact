@@ -16,7 +16,7 @@ function BasicExample() {
         <Navbar.Collapse id="basic-navbar-nav">
           <Nav className="mx-lg-auto">
             <Nav.Link as={NavLink} to="/">Home</Nav.Link>
-            <NavDropdown title="Categorías" id="basic-nav-dropdown" alaign="end">
+            <NavDropdown title="Categorías" id="basic-nav-dropdown" align="end">
               <NavDropdown.Item as={Link} to="/category/damas">
               Damas
               </NavDropdown.Item>

@@ -5,12 +5,12 @@ import { CartContext } from '../context/CartContext.jsx'
 
 
 function ItemDetail({ producto }) {
-  const { addProductInCart } = useContext(CartContext);
+  const { addItem } = useContext(CartContext);
 
   const addToCart = (count) => {
     const newProduct = { ...producto, quantity: count }
 
-    addProductInCart(newProduct)
+    addItem(newProduct)
   }
 
   return (

@@ -6,7 +6,7 @@ Este proyecto basa en una tienda de ropa unisex , el cual contiene los stock de 
 ## Tecnologias utilizadas 
  *React.JS*
  *JavaScript*
- *HTML5 y CCS3*
+ *HTML5 y CSS3*
 
 ## Instrucciones de ejecucion
 
@@ -18,11 +18,11 @@ Este proyecto basa en una tienda de ropa unisex , el cual contiene los stock de 
 
 ## Funcionalidades
 
-. Navegación con React Router y un `Layout` con rutas anidadas (`Outlet`) , el NavBar y el CartWidget se ven en todas las páginas.
-. `/` muestra el inicio con todos los productos.
-. `/category/:categoryId` es para filtrar el listado por categorías (`damas`, `caballeros`).
-. `/item/:id` muestra el detalle del producto (imagen, nombre, precio, descripción y stock).
-. `*` muestra una página 404.
+- Navegación con React Router y un `Layout` con rutas anidadas (`Outlet`) , el NavBar y el CartWidget se ven en todas las páginas.
+- `/` muestra el inicio con todos los productos.
+- `/category/:categoryId` es para filtrar el listado por categorías (`damas`, `caballeros`).
+- `/item/:id` muestra el detalle del producto (imagen, nombre, precio, descripción y stock).
+- `*` muestra una página 404.
 
 ## Estructura de componentes
 
