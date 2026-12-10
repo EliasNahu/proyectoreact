@@ -1,14 +1,12 @@
-// import {productos} from '../mocks/AsyncMocks.js'
+import { doc, getDoc } from 'firebase/firestore'
+import { db } from './firebase.js'
 
-// export function getProductById(productId) {
-//   return new Promise((resolve, reject) => {
-//     setTimeout(() => {
-//       const product = productos.find((prod) => prod.id === productId)
-//       if (product) {
-//         resolve(product)
-//       } else {
-//         reject(new Error(`Producto con id ${productId} no encontrado`))
-//       }
-//     }, 200)
-//   })
-// }
+export async function getProductById(productId) {
+  const snap = await getDoc(doc(db, 'productos', productId))
+
+  if (!snap.exists()) {
+    throw new Error(`Producto con id ${productId} no encontrado`)
+  }
+
+  return { id: snap.id, ...snap.data() }
+}

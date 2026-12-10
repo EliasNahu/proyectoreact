@@ -52,7 +52,7 @@ const Cart = () => {
         <Button onClick={clear} variant="outline-secondary">
           Vaciar Carrito
         </Button>
-        <Button variant="success" onClick={() => alert('Próximamente: finalizar compra')}>
+        <Button as={Link} to="/checkout" variant="success">
           Finalizar compra
         </Button>
       </div>
