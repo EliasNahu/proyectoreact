@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# .env va en gitignore porque contiene información sensible como claves de API y credenciales de acceso. Esto es importante para proteger la seguridad de la aplicación y evitar que información confidencial se comparta públicamente en repositorios de código.
+
+.env

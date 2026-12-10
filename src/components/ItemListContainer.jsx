@@ -1,30 +1,52 @@
 import '../css/ItemListContainer.css'
 import { useState, useEffect } from 'react'
 import Spinner from 'react-bootstrap/Spinner'
-import { getProducts } from '../mocks/AsyncMocks.js'
 import ItemList from './ItemList.jsx'
 import { useParams } from 'react-router-dom'
+import { collection, getDocs, query, where} from 'firebase/firestore'
+import { db } from '../services/firebase.js'
+import LoaderComponent from './LoaderComponent.jsx'
+
 
 function ItemListContainer({ greeting = "Bienvenido a A Gabarda" }) {
 
   const [items, setItems] = useState([])
-  const [loading, setLoading] = useState(true)
+  const [loader, setLoader] = useState(true)
   const {categoryId} = useParams()
 
+  //FIREBASE 
   useEffect(() => {
-    getProducts()
-      .then(res => setItems(categoryId ? res.filter(product => product.category === categoryId) : res))
-      .finally(() => setLoading(false))
+    //CONECTAR A NUESTRA COLL
+    const productsCollection = categoryId 
+    ? query (collection(db, "productos") , where("category" , "==" , categoryId))  
+    : collection(db, "productos")
+    //OBTENER LOS PRODUCTOS
+    getDocs(productsCollection)
+      .then((res) => {
+        const list = res.docs.map((doc) => {
+          return {
+            id:doc.id,
+            ...doc.data()
+          }
+        })
+        setItems(list)  
+      })
+
+      .catch((error) => {
+        console.log(error)
+      })
+
+      .finally(() => {
+        setLoader(false)
+      })
+
   }, [categoryId])
 
   return (
     <div className="ItemListContainer">
-      <h2 className="Titulo">{greeting}</h2>
-      {loading ? (
-        <div className="text-center py-5">
-          <Spinner animation="border" role="status" />
-          <p className="mt-2">Cargando productos...</p>
-        </div>
+      <h2 className="Titulo">{greeting}{categoryId && <span>{categoryId}</span>}</h2>
+      {loader ? (
+        <LoaderComponent text={categoryId ? 'Cargando Categorias...' : 'Cargando Productos'} />
       ) : (
         <ItemList items={items} />
       )}
