@@ -4,12 +4,14 @@ import { Container, Card, Form, Button, Alert } from 'react-bootstrap'
 import { addDoc, collection, serverTimestamp } from 'firebase/firestore'
 import { db } from '../services/firebase'
 import { CartContext } from '../context/CartContext'
+import { AuthContext } from '../context/AuthContext'
 
 const Checkout = () => {
   const { cart, totalPrice, clear } = useContext(CartContext);
+  const { user } = useContext(AuthContext); 
 
-  // Datos del comprador
-  const [buyer, setBuyer] = useState({ name: '', lastname: '', phone: '', email: '' })
+  // Datos del comprador (el email se completa solo con el del usuario logueado)
+  const [buyer, setBuyer] = useState({ name: '', lastname: '', phone: '', email: user.email })
   const [orderId, setOrderId] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
@@ -37,9 +39,13 @@ const Checkout = () => {
 
     setLoading(true)
     try {
-      // 1. Armamos la orden
+      // Armamos la orden
       const order = {
         comprador: buyer,
+        usuario: {   // es quién hizo la compra (sale de Firebase Auth)
+          uid: user.uid,
+          email: user.email
+        },
         compra: cart.map((product) => ({
           id: product.id,
           name: product.name,
@@ -50,10 +56,10 @@ const Checkout = () => {
         fecha: serverTimestamp()
       }
 
-      // 2. La guardamos en la colección "orders" de Firebase
+      // La guardamos en la colección "orders" de Firebase
       const response = await addDoc(collection(db, 'orders'), order)
 
-      // 3. Guardamos el id para mostrarlo y vaciamos el carrito
+      // Guardamos el id para mostrarlo y vaciamos el carrito
       setOrderId(response.id)
       clear()
     } catch (err) {
@@ -115,7 +121,8 @@ const Checkout = () => {
 
           <Form.Group className="mb-3" controlId="buyerEmail">
             <Form.Label>Email</Form.Label>
-            <Form.Control type="email" name="email" value={buyer.email} onChange={handleChange} />
+            {/* readOnly porque es el email de la cuenta con la que se inicia sesión*/}
+            <Form.Control type="email" name="email" value={buyer.email} readOnly />
           </Form.Group>
 
           <hr />
