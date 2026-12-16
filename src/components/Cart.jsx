@@ -1,7 +1,7 @@
-import { useContext } from 'react'
-import { CartContext } from '../context/CartContext'
-import Button from 'react-bootstrap/Button'
-import { Link } from 'react-router-dom'
+import { useContext } from "react";
+import { CartContext } from "../context/CartContext";
+import Button from "react-bootstrap/Button";
+import { Link } from "react-router-dom";
 
 const Cart = () => {
   const { cart, removeItem, clear, totalPrice } = useContext(CartContext);
@@ -13,7 +13,7 @@ const Cart = () => {
         <img
           src="https://i.postimg.cc/cCDBx3X9/carrito-compras-vacio-estilo-3d-estado-vacio-431668-1937.avif"
           alt="Carrito vacío"
-          style={{ width: '250px', height: '250px' }}
+          style={{ width: "250px", height: "250px" }}
         />
         <h3>El carrito está vacío</h3>
         <Button as={Link} to="/" variant="primary">
@@ -32,13 +32,15 @@ const Cart = () => {
           <img
             src={product.img}
             alt={product.name}
-            style={{ width: '100px', height: '100px', objectFit: 'cover' }}
+            style={{ width: "100px", height: "100px", objectFit: "cover" }}
           />
           <div className="flex-grow-1">
             <p className="mb-1 fw-bold">{product.name}</p>
             <p className="mb-1">Cantidad: {product.quantity}</p>
             <p className="mb-1">Precio unitario: ${product.price.toFixed(2)}</p>
-            <p className="mb-0">Subtotal: ${(product.price * product.quantity).toFixed(2)}</p>
+            <p className="mb-0">
+              Subtotal: ${(product.price * product.quantity).toFixed(2)}
+            </p>
           </div>
           <Button onClick={() => removeItem(product.id)} variant="danger">
             Eliminar
@@ -57,7 +59,7 @@ const Cart = () => {
         </Button>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default Cart
+export default Cart;
