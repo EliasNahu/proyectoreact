@@ -1,0 +1,21 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Productos: cualquiera los ve, nadie los modifica desde la app
+    match /productos/{productId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Órdenes: solo un usuario logueado, a su nombre
+    match /orders/{orderId} {
+      allow create: if request.auth != null
+        && request.resource.data.usuario.uid == request.auth.uid
+        && request.resource.data.usuario.email == request.auth.token.email;
+      allow read: if request.auth != null
+        && resource.data.usuario.uid == request.auth.uid;
+      allow update, delete: if false;
+    }
+  }
+}
