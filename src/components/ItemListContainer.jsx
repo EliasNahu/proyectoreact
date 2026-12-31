@@ -44,8 +44,7 @@ function ItemListContainer({ greeting = "Bienvenido a A Gabarda" }) {
   return (
     <div className="ItemListContainer">
       <h2 className="Titulo">
-        {greeting}
-        {categoryId && <span>{categoryId}</span>}
+        {categoryId ? <span className="text-capitalize">{categoryId}</span> : greeting}
       </h2>
       {loader ? (
         <LoaderComponent
