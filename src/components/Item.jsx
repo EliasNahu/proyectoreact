@@ -15,7 +15,7 @@ function Item({ product }) {
         <Card.Text className="text-muted small">{product.category}</Card.Text>
         <strong className="fs-4 mt-auto">${product.price.toFixed(2)}</strong>
         <Link className="btn btn-primary" to={`/item/${product.id}`}>
-          Ver mas
+          Ver más
         </Link>
       </Card.Body>
     </Card>

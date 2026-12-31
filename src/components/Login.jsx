@@ -33,7 +33,6 @@ const Login = () => {
       await login(data.email, data.password);
       navigate(from, { replace: true });
     } catch (err) {
-      console.log(err);
       // Firebase devuelve un código según el tipo de error
       if (err.code === "auth/invalid-credential") {
         setError("Email o contraseña incorrectos.");

@@ -4,6 +4,11 @@ import Col from "react-bootstrap/Col";
 import Item from "./Item.jsx";
 
 function ItemList({ items }) {
+  
+    if (items.length === 0) {
+    return <p className="text-center">No hay productos en esta categoría.</p>;
+  }
+
   return (
     <Container>
       <Row className="g-4">

@@ -51,7 +51,6 @@ const Register = () => {
       // Firebase deja al usuario logueado automáticamente después de registrarse
       navigate(from, { replace: true });
     } catch (err) {
-      console.log(err);
       if (err.code === "auth/email-already-in-use") {
         setError("Ese email ya está registrado.");
       } else if (err.code === "auth/invalid-email") {

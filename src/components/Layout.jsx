@@ -1,15 +1,17 @@
-import { Outlet } from 'react-router-dom'
-import NavBar from './NavBar'
+import { Outlet, useLocation } from "react-router-dom";
+import NavBar from "./NavBar";
 
 function Layout() {
+  const { pathname } = useLocation();
+
   return (
     <>
       <NavBar />
-      <main>
+      <main key={pathname}>
         <Outlet />
       </main>
     </>
-  )
+  );
 }
 
-export default Layout
+export default Layout;

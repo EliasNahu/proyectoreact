@@ -73,8 +73,7 @@ const Checkout = () => {
       // Guardamos el id para mostrarlo y vaciamos el carrito
       setOrderId(response.id);
       clear();
-    } catch (err) {
-      console.log(err);
+    } catch {
       setError("No se pudo generar la orden. Intentá nuevamente.");
     } finally {
       setLoading(false);

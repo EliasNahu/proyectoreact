@@ -6,12 +6,11 @@ import { Link } from "react-router-dom";
 function ItemCount({ initialCount = 1, stock, addToCart }) {
   const [count, setCount] = useState(initialCount);
 
-  return (
-    <ButtonGroup>
-      <div className="px-3 fw-bold">
+    return (
+    <div className="d-flex flex-wrap gap-2">
+      <ButtonGroup>
         <Button
           variant="outline-danger"
-          className="px-3"
           onClick={() => setCount(count - 1)}
           disabled={count <= 1}
         >
@@ -22,29 +21,19 @@ function ItemCount({ initialCount = 1, stock, addToCart }) {
         </Button>
         <Button
           variant="outline-success"
-          className="px-3"
           onClick={() => setCount(count + 1)}
           disabled={count >= stock}
         >
           +
         </Button>
-      </div>
-      <div className="px-3 fw-bold">
-        <Button
-          onClick={() => addToCart(count)}
-          variant="primary"
-          className="ms-3"
-          disabled={stock === 0}
-        >
-          Agregar al carrito
-        </Button>
-      </div>
-      <div>
-        <Button as={Link} to="/" variant="primary" className="ms-3">
-          Volver al inicio
-        </Button>
-      </div>
-    </ButtonGroup>
+      </ButtonGroup>
+      <Button onClick={() => addToCart(count)} disabled={stock === 0}>
+        Agregar al carrito
+      </Button>
+      <Button as={Link} to="/" variant="outline-secondary">
+        Volver al inicio
+      </Button>
+    </div>
   );
 }
 export default ItemCount;

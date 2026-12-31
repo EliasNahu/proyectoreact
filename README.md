@@ -52,7 +52,7 @@ El archivo `.env` está en el `.gitignore` y no se sube al repositorio porque co
 - `*` muestra una página 404.
 - `/cart` muestra el carrito: lista de productos con cantidad, precio unitario y subtotal, botón para eliminar cada uno, total de la compra, "Vaciar carrito" y "Finalizar compra".
 - `/register` y `/login` permiten crear una cuenta e iniciar sesión con Firebase Authentication. El NavBar muestra el email del usuario y el botón "Salir" cuando hay sesión iniciada.
-- `/checkout` es una ruta protegida: si no hay sesión iniciada, redirige a `/login` y, después de ingresar, vuelve al checkout.
+- `/checkout` muestra el formulario de compra si hay sesión iniciada; si no, muestra un aviso con los botones para ingresar o registrarse y después se vuelve al checkout.
 - Al confirmar la compra se crea una orden en la colección `orders` de Firestore con los datos del comprador, el usuario logueado (`uid` y `email`), los productos, el total y la fecha. Se muestra el id de la orden y se vacía el carrito.
 - `CartWidget` muestra la cantidad total de productos en el carrito.
 - Si el producto ya está en el carrito, se suma la cantidad (sin duplicar y sin superar el stock).

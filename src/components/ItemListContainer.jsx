@@ -32,8 +32,7 @@ function ItemListContainer({ greeting = "Bienvenido a A Gabarda" }) {
         setError(false);
       })
 
-      .catch((error) => {
-        console.log(error);
+      .catch(() => {
         setError(true);
       })
 
@@ -55,7 +54,11 @@ function ItemListContainer({ greeting = "Bienvenido a A Gabarda" }) {
       ) : error ? (
         <Error titulo="Error al cargar los productos" />
       ) : (
-        <ItemList items={items} />
+        items.length === 0 ? (
+  <p className="text-center">No hay productos en esta categoría.</p>
+) : (
+  <ItemList items={items} />
+)
       )}
     </div>
   );
